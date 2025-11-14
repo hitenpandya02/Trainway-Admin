@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Search - Train Booking</title>
+
+<style>
+    body { font-family: Arial; background: #eef; margin: 0; }
+    header { background: #1e3a8a; padding: 15px; color: white; text-align: center; }
+    nav { background: #1f2937; padding: 15px; }
+    nav a { color: white; margin-right: 20px; text-decoration: none; }
+    .container { padding: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    table, th, td { border: 1px solid black; }
+    th, td { padding: 10px; text-align: center; }
+</style>
+
+<script>
+function searchTrain() {
+    let key = document.getElementById("searchKey").value;
+
+    if (key.trim() === "") {
+        alert("Please enter train name or number!");
+        return false;
+    }
+    alert("Searching for: " + key);
+}
+</script>
+
+</head>
+<body>
+
+<header><h2>Admin - Train Search</h2></header>
+
+<nav>
+    <a href="index.html">Dashboard</a>
+    <a href="search.html">Search</a>
+</nav>
+
+<div class="container">
+    <h3>Search Train</h3>
+
+    <input type="text" id="searchKey" placeholder="Enter Train Name / Number" style="padding:10px;width:50%;">
+    <button onclick="searchTrain()" style="padding:10px 20px;">Search</button>
+
+    <table>
+        <tr><th>Train No</th><th>Name</th><th>From</th><th>To</th><th>Status</th></tr>
+        <tr><td>12009</td><td>Shatabdi</td><td>Ahmedabad</td><td>Mumbai</td><td>Available</td></tr>
+        <tr><td>22953</td><td>Gujarat Express</td><td>Vadodara</td><td>Mumbai</td><td>Not Available</td></tr>
+    </table>
+</div>
+
+</body>
+</html>
